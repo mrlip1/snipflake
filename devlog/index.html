@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snipflake devlog</title><meta name="description" content="How a paper-cutting puzzle was made: six stages, what went wrong, and what is not ours.">
+<meta property="og:title" content="Snipflake devlog"><meta property="og:image" content="../cover.jpg">
+<style>
+@font-face { font-family: Lora; src: url("../a/lora.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --ink: #2d2115; --red: #8b1d18; --line: #cba66c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4e6c6; color: var(--ink); font: 1.125rem/1.62 Lora, Georgia, serif; }
+header { position: relative; background: #0b2b4d; }
+header img { display: block; width: 100%; height: min(72vh, 56.25vw); object-fit: cover; object-position: 50% 8%; }
+main { max-width: 44rem; margin: 0 auto; padding: 2.6rem 1.25rem 5rem; }
+h1 { margin: 0 0 .3rem; color: var(--red); font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.1; }
+.lead { font-size: 1.2em; } .lead p { margin: 0; }
+.play { display: inline-block; margin: 1.4rem 0 .4rem; padding: .7em 1.5em; background: var(--red); color: #fff0d0; border: 2px solid #c9923f; border-radius: .4em; font-weight: 600; text-decoration: none; }
+.play:hover, .play:focus-visible { background: #a32a22; }
+nav { margin: 1.6rem 0 0; padding: 1rem 0; border-block: 1px solid var(--line); font-size: .95em; line-height: 2; }
+nav a { display: inline-block; margin-right: 1.3em; line-height: 1.4; }
+a { color: var(--red); text-underline-offset: .18em; }
+h2 { margin: 3.4rem 0 .8rem; color: var(--red); font-size: 1.75rem; line-height: 1.2; }
+h2 small { display: block; margin-bottom: .25rem; color: #7a5a35; font-size: .95rem; font-weight: 400; }
+p, ul, ol { margin: 0 0 1.1rem; } li { margin-bottom: .6rem; padding-left: .2rem; } ul, ol { padding-left: 1.3rem; } li::marker { color: var(--red); }
+code { overflow-wrap: anywhere; font-size: .88em; background: #e8d3a5; padding: .1em .35em; border-radius: .25em; }
+figure { margin: 1.9rem 0; } figure img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+figcaption { margin-top: .5rem; color: #6b5030; font-size: .92em; }
+@media (min-width: 64rem) { figure { margin-inline: -7rem; } figcaption { padding-inline: 7rem; } }
+.tall img { width: min(100%, 24rem); border: 1px solid var(--line); } .tall { margin-inline: 0; } .tall figcaption { padding-inline: 0; }
+</style></head><body>
+<header><img src="../cover.jpg" width="1920" height="1080" alt="A mouse postman on a mail cart with paper snowflakes for wheels"></header>
+<main><h1>Snipflake devlog</h1><div class="lead"><p><em>A paper-cutting puzzle in your browser. Fold a sheet, snip it once, and live with what opens.</em></p></div>
+<a class="play" href="../">Play the game</a>
+<nav><a href="#the-idea">The idea</a> <a href="#stage-1-one-night-one-table-24-december">One night, one table</a> <a href="#stage-2-a-house-at-night-24-to-27-december">A house at night</a> <a href="#stage-3-red-paper-28-december">Red Paper</a> <a href="#stage-4-marigold-road-28-december">Marigold Road</a> <a href="#stage-5-faster-and-tested">Faster, and tested</a> <a href="#stage-6-the-postman-wakes-up-28-and-29-december">The postman wakes up</a> <a href="#stage-7-somebody-who-had-never-seen-it-29-december">Somebody who had never seen it</a> <a href="#what-is-not-ours-and-what-was-made-earlier">What is not ours, and what was made earlier</a> <a href="#next">Next</a></nav>
+<h2 id="the-idea">The idea</h2>
+<p>Fold a sheet of paper, make one cut, and the fold repeats it twelve times. You only see the result when it is too late to change your mind. We wanted a game that lives in that moment.</p>
+<p>So the snowflake became a wheel. A mouse delivers letters in a cart, and the cart rolls on whatever you cut. Teeth climb. A smooth rim passes a sleeping cat. Holes let the wind through. Nothing can be glued back, so every snip is a decision.</p>
+<h2 id="stage-1-one-night-one-table-24-december"><small>Stage 1, 24 December</small>One night, one table</h2>
+<figure><img src="img/1-first-night.jpg" width="1612" height="450" loading="lazy" alt="The first playable build: the cart on paper wheels, and the draught from the window"><figcaption>The first playable build: the cart on paper wheels, and the draught from the window</figcaption></figure>
+<p>The first playable build is dated 24 December, 2:13 at night. One table, five obstacles, about half a minute from end to end. Three things from that night never changed.</p>
+<ul>
+<li><strong>Real cuts, not a menu of shapes.</strong> Your stroke cuts a polygon, and whatever falls off is gone. The physics reads the actual outline, so a wheel that looks as if it will get stuck does get stuck.</li>
+<li><strong>Opposite demands.</strong> "Make teeth" is not a puzzle if teeth are always good. Each quality has its opposite somewhere down the road: a small wheel fits the tunnel and falls into the gap.</li>
+<li><strong>Time to think.</strong> The world runs at a tenth of its speed while the scissors are on the paper.</li>
+</ul>
+<p>Two hours later the physics library was gone. The studio we were building in gives a game three.js and nothing else, so we wrote our own: one cart, two paper wheels and a road, 112 lines.</p>
+<h2 id="stage-2-a-house-at-night-24-to-27-december"><small>Stage 2, 24 to 27 December</small>A house at night</h2>
+<p>Three rooms, a cat, flour, a tray of ice, a Christmas tree. This became the chapter <strong>Winter Letters</strong>, made for the partner event in the HolyMolly studio. It stays in the game as the long, gentle one.</p>
+<figure><img src="img/2-winter.jpg" width="1280" height="720" loading="lazy" alt="Winter Letters: the kitchen and the cat"><figcaption>Winter Letters: the kitchen and the cat</figcaption></figure>
+<p><em>What went wrong:</em> the hints explained the solution in words. Now, when you have been stuck for four seconds, a dotted line shows one stroke on the paper. We also have a robot player that knows nothing and only repeats that dotted line. If it cannot finish a chapter, the hints are not good enough.</p>
+<h2 id="stage-3-red-paper-28-december"><small>Stage 3, 28 December</small>Red Paper</h2>
+<figure><img src="img/3-red-paper.jpg" width="1612" height="450" loading="lazy" alt="Low table, paper lion and paper dragon"><figcaption>Low table, paper lion and paper dragon</figcaption></figure>
+<p>Winter is over by the time the jury plays this, so the story moved to the Lunar New Year, and to the country where paper cutting is a living craft: <a href="https://ich.unesco.org/en/RL/chinese-paper-cut-00219">Chinese paper-cut</a> has been on UNESCO's Representative List since 2009.</p>
+<p>The chapter started with a question: what else can a cut do besides changing the rim?</p>
+<ul>
+<li><strong>It prints.</strong> The wheel rolls through red ink and along a paper scroll. Your notches become a border nobody else has.</li>
+<li><strong>It lets light through.</strong> A lantern on the cart throws your pattern onto the wall, and a paper lion wakes up when enough light reaches him.</li>
+<li><strong>It comes back.</strong> The last address is a pop-up card. A mouse wedding walks out of it, an old New Year subject, and the fireworks over the roofs are the sheets you cut on the way.</li>
+</ul>
+<figure><img src="img/3-fireworks.jpg" width="1280" height="720" loading="lazy" alt="Every firework is a sheet you cut"><figcaption>Every firework is a sheet you cut</figcaption></figure>
+<p>Two things leave the screen with you. Your best sheet prints on A4 with the folds marked, ready for real scissors. And your sheets can be sent as a card: they travel inside the link, and whoever opens it sees the wedding under your fireworks.</p>
+<h2 id="stage-4-marigold-road-28-december"><small>Stage 4, 28 December</small>Marigold Road</h2>
+<p>Every country folds paper its own way, and the fold is the rule of this game. So a new country has to bring a new rule, not a new wallpaper.</p>
+<p>Mexican papel picado is cut in a stack: one cut, many flags. In this chapter the paper in your hands is no longer a wheel. It is four flags, folded down the middle, hanging in a window. The evening sun can only come in through the holes, and marigolds open only where it lands. <strong>You draw the road with light.</strong></p>
+<figure><img src="img/4-light.jpg" width="1612" height="450" loading="lazy" alt="Four flags in the window, and the light they let in"><figcaption>Four flags in the window, and the light they let in</figcaption></figure>
+<p>The rest follows from the Day of the Dead itself. <a href="https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054">UNESCO describes</a> families "laying flower petals, candles and offerings" along the path from the cemetery to their homes, to help the souls find the way back. A road of petals was already there. We only had to light it. The letter goes to Abuela. It is not a sad chapter.</p>
+<p>One idea came from the leftovers. A scrap cut out of a fold opens into two equal halves, and two equal halves are wings. So nothing you cut is thrown away: every scrap becomes a butterfly, and at the end they all fly over the altar and out above the town. The number on the last card is an honest count.</p>
+<figure><img src="img/4-butterflies.jpg" width="1280" height="720" loading="lazy" alt="Every scrap you cut is a butterfly"><figcaption>Every scrap you cut is a butterfly</figcaption></figure>
+<p><strong>How the light works.</strong> Your cut is drawn once into a small mask. A spotlight carries it like a colour slide, so the pattern falls on the table, the cart and the mouse alike: tinted where it passed through tissue, white where it passed through a hole. Each flower asks one question: is there paper between me and the sun? There is no list of correct answers behind it.</p>
+<p><em>What went wrong:</em> on the bridge you could simply cut the whole flag away, and that solved everything at once. Now chocolate skulls stand in the shade at the front, and they melt.</p>
+<figure class=tall><img src="img/4-print.jpg" width="700" height="989" loading="lazy" alt="Your flag on A4, with the folds marked"><figcaption>Your flag on A4, with the folds marked</figcaption></figure>
+<p><strong>How it sounds.</strong> The two new chapters have no sound files at all. Every note and every rustle is made by the game while you play. The road has a guitar waltz, one minute long, with a marimba that joins in the second verse. Each flower that opens adds a short rustle, so a wide cut sounds different from a careful one, and how much paper you took away picks the note the strings start from. In Red Paper it is a pipa and a guzheng. The wedding band has two suonas that do not quite agree, because it is a band of mice.</p>
+<h2 id="stage-5-faster-and-tested"><small>Stage 5</small>Faster, and tested</h2>
+<ul>
+<li>The first load took 10 to 13 seconds on our busy laptop, and most of that was shaders for rooms nobody had opened yet. They are now built while the cover is on screen. The same laptop needs 4 to 5 seconds.</li>
+<li>Robots play with a real mouse on a desktop screen and with touch on a phone screen. The one that only follows the dotted line finishes Red Paper in 74 seconds, Marigold Road in 57 and Winter Letters in 155. People stop to look and to think, so expect a few minutes for each.</li>
+<li>We had only ever opened the game in Chrome. In Firefox the first delivery froze after one frame, because Firefox has no <code>AudioListener.positionX</code>. Now the robots also finish chapters in Firefox and in WebKit, the engine of Safari.</li>
+<li>On a slow video card the game draws the 3D picture with fewer pixels, while the paper in your hands and the cards stay sharp. With the drawing made three times heavier on purpose, it went from 20 to 48 frames a second within five seconds.</li>
+<li>Then we wrote our own small engine: loading, camera, sound, light and the picture effects, about 800 lines on top of three.js. Until then the game stood on the studio's runtime. We put the same places side by side before and after and matched them by eye, down to the grain of the table. With the drawing made seven times heavier, the old build gave 24 frames a second and the new one gives 47. The whole program is now one file of one megabyte.</li>
+<li>The trailer is recorded from the running game, frame by frame. What is marked "In the game now" is the game, in two shots with the camera moved closer to the mouse and the dog. What is marked "Concept" is not built yet.</li>
+</ul>
+<h2 id="stage-6-the-postman-wakes-up-28-and-29-december"><small>Stage 6, 28 and 29 December</small>The postman wakes up</h2>
+<figure><img src="img/6-before-after.jpg" width="1624" height="924" loading="lazy" alt="Before and after: the postman and the dog"><figcaption>Before and after: the postman and the dog</figcaption></figure>
+<p>Until now the mouse on the cart was a statue, and the dog by the road was a lump of clay that our code had modelled. We made both again in <strong>Tripo Studio</strong>, this time with bodies that can move, and then went through both new chapters and replaced what looked poor next to them.</p>
+<p><strong>From a sentence to a figure on the table:</strong></p>
+<ol>
+<li><em>Nano Banana</em> in Tripo Studio draws four pictures from one description. We keep one and ask for changes in the pose only: "the same dog, now asleep".</li>
+<li><em>Multiview</em> for the mouse, so that his back is a coat and not a guess. Then <em>Image to 3D</em> with H3.5 in 4K.</li>
+<li><em>Smart Mesh P2.0</em> retopology takes the figure down to four to nine thousand quads.</li>
+<li>Our Blender scripts close the holes that are left, add the bones (22 for the mouse, 24 for the dog) and check that nothing tears.</li>
+<li>The fur came out pale and turned pink by candlelight, so a script repaints it darker and draws the hairs. Then the file is packed: the mouse with his coat, buttons and bones is under four hundred kilobytes.</li>
+</ol>
+<figure><img src="img/6-tripo.jpg" width="1612" height="1284" loading="lazy" alt="Picture, model, game"><figcaption>Picture, model, game</figcaption></figure>
+<p><strong>Nobody animated him.</strong> There is no recorded movement in the game. Every frame the code asks what the cart has just done and moves the bones: he leans back when it pulls away, his ears and tail arrive a little later, his eyes follow your scissors. In a draught he holds on to his cap. Under a low roof he ducks and the lantern folds down with him. If you are stuck, he looks at you and spreads his hands. When a letter is delivered, both hands go up.</p>
+<p><strong>The dog got an ending.</strong> In the stories the xolo guides the souls home. Ours only slept beside the road. Now, when the letter is on the altar, he comes trotting in after it and stays.</p>
+<figure><img src="img/6-altar.jpg" width="1280" height="720" loading="lazy" alt="He comes to the altar"><figcaption>He comes to the altar</figcaption></figure>
+<p><em>What went wrong:</em> the sleeping dog came as one piece, with his chin melted into his paws. When he raised his head, the paws came along like chewing gum. A script now walks over the surface from the nose and from the claws, decides which triangle belongs to whom, and cuts them apart.</p>
+<p><strong>He learned four languages.</strong> English, Chinese, Spanish and Russian: the game takes the one your browser speaks, and you can change it in the corner of the first screen. The printed page follows, and a card opens in the language of the friend who gets it. Longer words found an old mistake for us. On a small phone held sideways the last button was below the edge of the screen, in English too, and we had never looked.</p>
+<h2 id="stage-7-somebody-who-had-never-seen-it-29-december"><small>Stage 7, 29 December</small>Somebody who had never seen it</h2>
+<p>Our robots know how to hold scissors. A new player does not. So we gave the game to a fresh AI agent that got no code and no instructions, only a screen and a mouse, and asked it to say out loud what it thought. A second one watched our videos the way a judge would.</p>
+<p>Both found the same bug on their own: after any return to a checkpoint the mouse vanished and the cart drove on empty. One missing number had spread through his springs. The robots had never noticed, because the cart still arrived. Now they check that he is on it.</p>
+<p>The rest was about manners.</p>
+<ul>
+<li><strong>The scissors argued.</strong> A line that ended a little short of the edge did nothing, and the game did not say why. Now a short line is carried on to the edge, a loop drawn inside the paper becomes a hole, and when a cut is impossible, a few words next to the sheet tell you what is wrong.</li>
+<li><strong>You could win by waiting.</strong> In Red Paper a smooth wheel sometimes bounced up the dumpling stairs. We raised each step from 0.72 to 0.8. In our test a smooth wheel now gets up in none of six tries and a notched one in six of six. The cart also waits at the ink for your first cut.</li>
+<li><strong>The buttons lied.</strong> "Back" did not go back, so it is "Retry" now. The large button at the end of a chapter restarted it, so now it takes you to the next one. There are two new small ones, for the first screen and for sound.</li>
+<li><strong>"Any way you like" was not true.</strong> On the last sheet of Marigold Road the cart waited until enough light came through, and the card never said so. Now one snip is enough. The cart gives you a few seconds after the last one and goes.</li>
+<li><strong>The lion.</strong> He gave no sign that you were getting warmer, so we let him open his eyes a little as the light grew. The next player saw a lion with open eyes who would not move, and called it a bug, and rightly so. Now he only blinks through his lashes until he really gets up, he needs a quarter less light, and the card says when he is awake.</li>
+</ul>
+<p>We asked both players to rate how clear the game is. The first gave it six out of ten, the second, after most of these changes, seven. The lion and the last sheet came from the second list.</p>
+<h2 id="what-is-not-ours-and-what-was-made-earlier">What is not ours, and what was made earlier</h2>
+<ul>
+<li><strong>Also entered elsewhere:</strong> Winter Letters is our entry for HolyMolly Playable Jam, the official partner event. Red Paper, Marigold Road, the card, the printing and the trailer were made for Tripothon.</li>
+<li><strong>Code from others:</strong> three.js r170 with its model loader; a short triangulation routine that follows the method of earcut. The fonts are Lora and Cinzel (SIL Open Font License).</li>
+<li><strong>AI tools:</strong> this is a one-person entry made with AI agents. Claude Opus and GPT-6.3 Astra wrote the code and tested the builds. The postman, his cart and lantern, the dog, and the things on the tables of the two new chapters were generated in Tripo Studio: we picked the pictures, cleaned the meshes, added the bones and wrote the movement. The models, textures and plants of the winter rooms, the frame of the interface, the waltz and three winter sounds were generated in the HolyMolly studio. The music and sounds of the two new chapters are synthesised by our own code while you play, and so was the rustle of a fresh sheet. The same agents wrote the Chinese and Spanish texts. If a line sounds odd to you, please tell us.</li>
+<li><strong>Drawn by code:</strong> the lion, the dragon, the wedding, the town, the altar, the marigolds and the butterflies are built from geometry when the page loads.</li>
+</ul>
+<h2 id="next">Next</h2>
+<p>Vytsinanka from Belarus (<a href="https://ich.unesco.org/en/RL/vytsinanka-traditional-art-of-paper-cutting-in-belarus-01954">UNESCO, 2024</a>), kirie from Japan, Scherenschnitt from Switzerland. Each has its own fold, so each gets its own rule.</p>
+</main></body></html>
