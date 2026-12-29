@@ -71,6 +71,7 @@ figcaption { margin-top: .5rem; color: #6b5030; font-size: .92em; }
 <h2 id="stage-5-faster-and-tested"><small>Stage 5</small>Faster, and tested</h2>
 <ul>
 <li>The first load took 10 to 13 seconds on our busy laptop, and most of that was shaders for rooms nobody had opened yet. They are now built while the cover is on screen. The same laptop needs 4 to 5 seconds.</li>
+<li>That was with the files already on the disk. On a 10 Mbit line a new player looked at the progress bar for 20 seconds, because all three chapters came at once. Red Paper needs less than a quarter of them. Now Start appears after 5.5 seconds and 4.7 megabytes, and the dog, the altar and the winter rooms arrive while you are cutting your first wheel.</li>
 <li>Robots play with a real mouse on a desktop screen and with touch on a phone screen. The one that only follows the dotted line finishes Red Paper in 74 seconds, Marigold Road in 57 and Winter Letters in 155. People stop to look and to think, so expect a few minutes for each.</li>
 <li>We had only ever opened the game in Chrome. In Firefox the first delivery froze after one frame, because Firefox has no <code>AudioListener.positionX</code>. Now the robots also finish chapters in Firefox and in WebKit, the engine of Safari.</li>
 <li>On a slow video card the game draws the 3D picture with fewer pixels, while the paper in your hands and the cards stay sharp. With the drawing made three times heavier on purpose, it went from 20 to 48 frames a second within five seconds.</li>
